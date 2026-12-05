@@ -1097,6 +1097,8 @@ For ECDSA key pairs, Actalis SHALL ensure that:
 
 - the key represents a valid point on the NIST P‐256, P‐384, or P‐521 elliptic curve.
 
+**Note**: the NIST P-256 curve will no longer be used or accepted as of March 15, 2007.
+
 Algorithms other than RSA and ECDSA are not currently supported.
 
 ### 6.1.6 Public key parameters generation and quality checking
@@ -1281,7 +1283,9 @@ The profile of the multi-purpose Root CA certificate is as follows:
 
 ##### 7.1.2.1.2 New hierarchies
 
-The certificates of the new dedicated Root CAs have the following profile:
+The certificates of the new dedicated Root CAs have the following profiles.
+
+For ECC-based certificate chains:
 
 | **Field**                        | **Value**                                                               |
 |:-------------------------------- |:----------------------------------------------------------------------- |
@@ -1304,7 +1308,7 @@ The certificates of the new dedicated Root CAs have the following profile:
 | AuthorityInformationAccess (AIA) | \<not included>                                                         |
 | CRLDistributionPoints (CDP)      | \<not included>                                                         |
 
-&#160;
+For RSA-based certificate chains:
 
 | **Field**                        | **Value**                                                             |
 |:-------------------------------- |:--------------------------------------------------------------------- |
@@ -1435,26 +1439,26 @@ All subscriber certificates comply with the [SMBR] provisions for “Multipurpos
 
 The profile of MV subscriber certificates is as follows:
 
-| **Field**                        | **Value**                                                                        |
-|:-------------------------------- |:-------------------------------------------------------------------------------- |
-| Version                          | V3 (2)                                                                           |
-| SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                       |
-| Signature                        | \<Subordinate CA signature algorithm>                                            |
-| Issuer                           | \<Subject of the Subordinate CA>                                                 |
-| Validity                         | \<According to section 6.3.2>                                                    |
-| Subject                          | CN = \<Email address of the Subscriber>                                          |
-| SubjectPublicKeyInfo             | \<According to sections 6.1.5 and 6.1.6>                                         |
-| SignatureValue                   | \<Subordinate CA signature value>                                                |
-| **Extension**                    | **Value**                                                                        |
-| Basic Constraints                | (Optional) Critical: cA=FALSE                                                    |
-| AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                          |
-| SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                               |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                  |
-| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), emailProtection (1.3.6.1.5.5.7.3.4)              |
-| CertificatePolicies              | CABF mailbox-validated multipurpose (2.23.140.1.5.1.2)                           |
-| SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                    |
-| AuthorityInformationAccess (AIA) | id-ad-ocsp: \<URL of OCSP responder>, <br> id-ad-caIssuers: \<URL of Issuing CA> |
-| CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                           |
+| **Field**                        | **Value**                                                                                                                |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------------ |
+| Version                          | V3 (2)                                                                                                                   |
+| SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                               |
+| Signature                        | \<Subordinate CA signature algorithm>                                                                                    |
+| Issuer                           | \<Subject of the Subordinate CA>                                                                                         |
+| Validity                         | \<According to section 6.3.2>                                                                                            |
+| Subject                          | CN = \<Email address of the Subscriber>                                                                                  |
+| SubjectPublicKeyInfo             | \<According to sections 6.1.5 and 6.1.6>                                                                                 |
+| SignatureValue                   | \<Subordinate CA signature value>                                                                                        |
+| **Extension**                    | **Value**                                                                                                                |
+| Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                            |
+| AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                  |
+| SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                       |
+| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                          |
+| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), emailProtection (1.3.6.1.5.5.7.3.4)                                                      |
+| CertificatePolicies              | CABF mailbox-validated multipurpose (2.23.140.1.5.1.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository> |
+| SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                            |
+| AuthorityInformationAccess (AIA) | id-ad-ocsp: \<URL of OCSP responder>, <br> id-ad-caIssuers: \<URL of Issuing CA>                                         |
+| CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                   |
 
 ##### 7.1.2.4.2 Organization Validated (OV)
 
@@ -1476,7 +1480,7 @@ The profile of OV subscriber certificates is as follows:
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                     |
 | KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                                                                        |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2),<br> emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                |
-| CertificatePolicies              | CABF organization-validated multipurpose (2.23.140.1.5.2.2)                                                                                                                                                                                                                                                                            |
+| CertificatePolicies              | CABF organization-validated multipurpose (2.23.140.1.5.2.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                                                                          |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                                                                                                                                                                                                                                          |
 | AuthorityInformationAccess (AIA) | caIssuers: \<URL of the issuing CA><br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                                                                                  |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                                                                                 |
@@ -1501,7 +1505,7 @@ The profile of SV subscriber certificates is as follows:
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| CertificatePolicies              | CABF sponsor-validated multipurpose (2.23.140.1.5.3.2)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| CertificatePolicies              | CABF sponsor-validated multipurpose (2.23.140.1.5.3.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                                                                                                                                                                                                                                       |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | AuthorityInformationAccess (AIA) | caIssuers: \<URL of the issuing CA>, <br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -1526,7 +1530,7 @@ The profile of IV subscriber certificates is as follows:
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                 |
 | KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                    |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                            |
-| CertificatePolicies              | CABF individual-validated multipurpose (2.23.140.1.5.4.2)                                                                                                                                                                                                                          |
+| CertificatePolicies              | CABF individual-validated multipurpose (2.23.140.1.5.4.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                        |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                      |
 | AuthorityInformationAccess (AIA) | caIssuers:\<URL of the issuing CA> <br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                              |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                             |
