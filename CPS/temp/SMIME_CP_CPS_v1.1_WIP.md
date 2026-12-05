@@ -291,7 +291,7 @@ Actalis publishes this CP-CPS, Terms and Conditions, Subscriber Agreements, and 
 
 This CPS is reviewed and updated at least once every 365 days, also to ensure that it conforms to the latest versions of applicable CAB Forum Requirements and other applicable standards and regulations.
 
-As to the time and frequency of CRL publication, see §4.9. 7.
+As to the time and frequency of CRL publication, see §4.9.7.
 
 ## 2.4 ACCESS CONTROLS ON REPOSITORIES
 
@@ -416,11 +416,11 @@ For OV and SV certificates, before commencing to issue a Certificate regulated b
 
 ### 3.2.7 Criteria for interoperation
 
-The provisions of § 3 .2. 7 of the [SMBR] apply.
+The provisions of §3.2.7 of the \[SMBR] apply.
 
 ### 3.2.8 Reliability of verification sources
 
-The provisions of § 3 .2. 8 of the [SMBR] apply.
+The provisions of §3.2.8 of the \[SMBR] apply.
 
 ## 3.3 IDENTIFICATION AND AUTHENTICATION FOR RE-KEY REQUESTS
 
@@ -684,7 +684,7 @@ No stipulation.
 
 ### 4.9.5 Time within CA must process the revocation request
 
-The provisions of §4.9. 5 of the [SMBR] apply.
+The provisions of §4.9.5 of the \[SMBR] apply.
 
 ### 4.9.6 Revocation checking requirement for relying parties
 
@@ -694,7 +694,7 @@ No stipulation.
 
 ### 4.9.7 CRL issuance frequency
 
-The provisions of §4.9.7 of the [SMBR] apply. In particular, the CRL is regenerated and republished every 24 hours, even in the absence of new certificate status changes after the last CRL issuance.
+The provisions of §4.9.7 of the \[SMBR] apply. In particular, the CRL is regenerated and republished every 24 hours, even in the absence of new certificate status changes after the last CRL issuance.
 
 ### 4.9.8 Maximum latency for CRLs
 
@@ -1097,13 +1097,13 @@ For ECDSA key pairs, Actalis SHALL ensure that:
 
 - the key represents a valid point on the NIST P‐256, P‐384, or P‐521 elliptic curve.
 
-**Note**: the NIST P-256 curve will no longer be used or accepted as of March 15, 2007.
+**Note**: the NIST P-256 curve will no longer be used or accepted as of March 15, 2027.
 
 Algorithms other than RSA and ECDSA are not currently supported.
 
 ### 6.1.6 Public key parameters generation and quality checking
 
-The provisions of §6.1. 6 of the [SMBR] apply.
+The provisions of §6.1.6 of the [SMBR] apply.
 
 ### 6.1.7 Key usage purposes (as per X.509 v3 key usage field)
 
@@ -1299,8 +1299,8 @@ For ECC-based certificate chains:
 | SignatureValue                   | <Root CA signature>                                                     |
 | **Extension**                    | **Value**                                                               |
 | Basic Constraints                | Critical: CA=true                                                       |
-| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key >                                             |
-| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key >                                             |
+| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                             |
+| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                             |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                          |
 | ExtendedKeyUsage (EKU)           | \<not included>                                                         |
 | CertificatePolicies              | \<not included>                                                         |
@@ -1322,8 +1322,8 @@ For RSA-based certificate chains:
 | SignatureValue                   | \<Root CA signature>                                                  |
 | **Extension**                    | **Value**                                                             |
 | Basic Constraints                | Critical: CA=true                                                     |
-| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key >                                           |
-| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key >                                           |
+| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                           |
+| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                           |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                        |
 | ExtendedKeyUsage (EKU)           | \<not included>                                                       |
 | CertificatePolicies              | \<not included>                                                       |
@@ -1344,7 +1344,7 @@ Actalis’ Cross Certificates have the following profile:
 | Validity                         | \<According to section 6.3.2>                                                                     |
 | Subject                          | CN = Actalis SMIME RSA Root CA 2025 <br> O = Actalis S.p.A. <br> C = IT                           |
 | SubjectPublicKeyInfo             | \<RSA public key of 4096 bits>                                                                    |
-| SignatureValue                   | < Root CA signature>                                                                              |
+| SignatureValue                   | <Root CA signature>                                                                              |
 | **Extension**                    | **Value**                                                                                         |
 | Basic Constraints                | Critical: CA=true                                                                                 |
 | AuthorityKeyIdentifier (AKI)     | \<Same value as the Root CA SKI extension>                                                        |
@@ -1353,8 +1353,8 @@ Actalis’ Cross Certificates have the following profile:
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br> emailProtection (1.3.6.1.5.5.7.3.4)                          |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy)                                                               |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                   |
-| AuthorityInformationAccess (AIA) | < HTTP address of OCSP responder >                                                                |
-| CRLDistributionPoints (CDP)      | < HTTP address to access the ARL >                                                                |
+| AuthorityInformationAccess (AIA) | <HTTP address of OCSP responder>                                                                |
+| CRLDistributionPoints (CDP)      | <HTTP address to access the ARL>                                                                |
 
 #### 7.1.2.3 Subordinate CA certificates
 
@@ -1405,7 +1405,7 @@ For RSA-based certificate chains:
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>CPS-URI = \<HTTP link to Actalis’ legal repository>            |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: < HTTP address of OCSP responder > <br> caIssuers: < HTTP address of the Root CA >                |
+| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br> caIssuers: <HTTP address of the Root CA>                |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 For ECC-based certificate chains:
@@ -1428,7 +1428,7 @@ For ECC-based certificate chains:
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>CPS-URI = \<HTTP link to Actalis’ legal repository>            |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: < HTTP address of OCSP responder > <br> caIssuers: < HTTP address of the Root CA >                |
+| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br> caIssuers: <HTTP address of the Root CA>                |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 #### 7.1.2.4 Subscriber certificates
@@ -1465,7 +1465,7 @@ The profile of MV subscriber certificates is as follows:
 The profile of OV subscriber certificates is as follows:
 
 | **Field**                        | **Value**                                                                                                                                                                                                                                                                                                                              |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                                                                                                                                                                                                                                 |
 | SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                                                                                                                                                                                                                                             |
 | Signature                        | \<Subordinate CA signature algorithm>                                                                                                                                                                                                                                                                                                  |
@@ -1490,7 +1490,7 @@ The profile of OV subscriber certificates is as follows:
 The profile of SV subscriber certificates is as follows:
 
 | **Field**                        | **Value**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Signature                        | \<Subordinate CA signature algorithm>                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -1515,7 +1515,7 @@ The profile of SV subscriber certificates is as follows:
 The profile of IV subscriber certificates is as follows:
 
 | **Field**                        | **Value**                                                                                                                                                                                                                                                                          |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                                                                                                                                                                             |
 | SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                                                                                                                                                                                         |
 | Signature                        | \<Subordinate CA signature algorithm>                                                                                                                                                                                                                                              |
@@ -1622,11 +1622,11 @@ Actalis issues OCSP responses in compliance with [OCSP] and section 7.3 of the [
 
 ### 7.3.1 Version number(s)
 
-The provisions of §7. 3 .1 of the [SMBR] apply.
+The provisions of §7.3.1 of the [SMBR] apply.
 
 ### 7.3.2 OCSP extensions
 
-The provisions of §7. 3. 2 of the [SMBR] apply.
+The provisions of §7.3.2 of the [SMBR] apply.
 
 # 8 COMPLIANCE AUDIT AND OTHER ASSESSMENTS
 
