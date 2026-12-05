@@ -43,9 +43,9 @@ The Actalis PKI (Public Key Infrastructure), which the S/MIME certificate issuan
    &nbsp;
 </p>
 
-The **Root CA** is used for issuing Sub CA certificates and related CRLs only, and is kept off-line when not in use.
+The **Root CA** is used for issuing Subordinate CA certificates and related CRLs only, and is kept off-line when not in use.
 
-The **Sub CA**s (Subordinate CAs) are the CAs that issue end-user certificates.
+The **Subordinate CA**s (SubCAs in short) are the CAs that issue end-user certificates.
 
 In particular, to date there are:
 
@@ -179,7 +179,7 @@ Regardless of the communication channel used, the problem reporter is required t
 
 Such communications may be made in Italian or English; other languages are not handled.
 
-Within 24 hours after receiving it, Actalis shall investigate the facts and circumstances related to a Certificate Problem Report and provide a preliminary report on its findings to both the Subscriber and the entity who submitted the CPR. After reviewing the facts and circumstances, Actalis shall work with the Subscriber and any entity reporting the CPR or other revocation-related notice to establish whether or not the certificate will be revoked, and if so, a date which Actalis will revoke the certificate. The period from receipt of the CPR or revocation-related notice to published revocation shall not exceed the time frame set forth in §4.9.1.1.
+Within 24 hours after receiving it, Actalis shall investigate the facts and circumstances related to a Certificate Problem Report and provide a preliminary report on its findings to both the Subscriber and the entity who submitted the CPR. After reviewing the facts and circumstances, Actalis shall work with the Subscriber and any entity reporting the CPR or other revocation-related notice to establish whether or not the certificate will be revoked, and if so, a date on which Actalis will revoke the certificate. The period from receipt of the CPR or revocation-related notice to published revocation shall not exceed the time frame set forth in §4.9.1.1.
 
 In the case of multiple CPRs to be handled concurrently, the priority assigned to a specific CPR will depend on:
 
@@ -205,19 +205,24 @@ This CPS is reviewed and updated at least yearly.
 | ARL     | Authority Revocation List                    |
 | CA      | Certification Authority (see CSP)            |
 | CAA     | Certification Authority Authorization        |
+| CAB     | Conformity Assessment Body                   |
 | CABF    | CA/Browser Forum                             |
 | CCADB   | Common CA Database                           |
+| CCTV    | Closed-Circuit TeleVision                    |
 | CP      | Certificate Policy                           |
+| CPR     | Certificate problem Report                   |
 | CPS     | Certification Practice Statement             |
 | CRL     | Certificate Revocation List                  |
 | CSP     | Certification Service Provider (see CA)      |
+| CSR     | Certificate Signing Request                  |
+| DMZ     | De-Militarized Zone                          |
 | DN      | Distinguished Name                           |
 | DTP     | Delegated Third Party                        |
-| CSR     | Certificate Signing Request                  |
+| FQDN    | Fully Qualified Domain Name                  |
 | HSM     | Hardware Security Module                     |
 | HTTP    | Hyper-Text Transfer Protocol                 |
+| HVAC    | Heating, Ventilation, and Air Conditioning   |
 | I&A     | Identification and Authentication            |
-| ICA     | Intermediate CA                              |
 | ISMS    | Information Security Management System       |
 | IV      | Individual-Validated                         |
 | LDAP    | Lightweight Directory Access Protocol        |
@@ -234,6 +239,8 @@ This CPS is reviewed and updated at least yearly.
 | SSL     | Secure Sockets Layer                         |
 | SV      | Sponsor-Validated                            |
 | TLS     | Transport Layer Security                     |
+| VMD     | Video Motion Detection                       |
+| WORM    | Write Once, Read Many                        |
 
 ## 1.7 REFERENCES
 
@@ -245,9 +252,9 @@ Publicly-Trusted S/MIME Certificates” (https://cabforum.org/smime-br/)
 
 [CAA] [RFC 9495](https://www.rfc-editor.org/rfc/rfc9495.html): “Certification Authority Authorization (CAA) Processing for Email Addresses”, October 2023.
 
-[CCADB] [Common CA Database by the Linux Foundation](https://www.ccadb.org/policy): CCADB Policy.
+[CCADB] [Common CA Database](https://www.ccadb.org/policy): CCADB Policy.
 
-[CSR] [RFC 2986](https://www.ietf.org/rfc/rfc2986.txt): “PKCS #10: Certification Request Syntax Version 1.7”, November 2000.
+[CSR] [RFC 2986](https://www.ietf.org/rfc/rfc2986.txt): “PKCS#10: Certification Request Syntax Version 1.7”, November 2000.
 
 [HTTP] [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616.txt) : “Hypertext Transfer Protocol -- HTTP/1.1”, June 1999.
 
@@ -265,7 +272,7 @@ Publicly-Trusted S/MIME Certificates” (https://cabforum.org/smime-br/)
 
 [PFW] [RFC 3647](https://www.rfc-editor.org/rfc/rfc3647.txt): “Internet X.509 Public Key Infrastructure Certificate Policy and Certification Practices Framework”, November 2003.
 
-[PFX] [RFC 7292](rfc-editor.org/rfc/rfc7292.txt): “PKCS #12: Personal Information Exchange Syntax v1.1”, July 2014.
+[PFX] [RFC 7292](rfc-editor.org/rfc/rfc7292.txt): “PKCS#12: Personal Information Exchange Syntax v1.1”, July 2014.
 
 [X509] [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.txt): “Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile”, May 2008.
 
@@ -276,6 +283,10 @@ Publicly-Trusted S/MIME Certificates” (https://cabforum.org/smime-br/)
 [eIDAS] Regulation (EU) No 910/2014 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC and subsequent amendments (https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02014R0910-20241018)
 
 [X.520] [Recommendation ITU-T X.520](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.520-201910-I!!PDF-E&type=items): "Information technology – Open Systems Interconnection – The Directory: Selected attribute types"
+
+[DLGS196] Decreto Legislativo 30 giugno 2003, n.196 : “Codice in materia di protezione dei dati personali” as amended by Decreto Legislativo 10 agosto 2018, n. 101.
+
+[GDPR] Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation).
 
 # 2 PUBLICATION AND REPOSITORY RESPONSIBILITIES
 
@@ -317,7 +328,7 @@ Pseudonyms are not supported.
 
 ### 3.1.4 Rules for interpreting various name forms
 
-The name forms used in Certificate Subject DNs and Issuer DNs conform to a subset of those defined and documented in RFC 2253 and ITU-T X.520.
+The name forms used in Certificate Subject DNs and Issuer DNs conform to a subset of those defined and documented in RFC 4514 and ITU-T X.520.
 
 As regards non-ASCII character substitution and geographic names, Actalis respects the provisions of section 3.1.4 of the [SMBR].
 
@@ -416,11 +427,11 @@ For OV and SV certificates, before commencing to issue a Certificate regulated b
 
 ### 3.2.7 Criteria for interoperation
 
-The provisions of §3.2.7 of the \[SMBR] apply.
+The provisions of §3.2.7 of the [SMBR] apply.
 
 ### 3.2.8 Reliability of verification sources
 
-The provisions of §3.2.8 of the \[SMBR] apply.
+The provisions of §3.2.8 of the [SMBR] apply.
 
 ## 3.3 IDENTIFICATION AND AUTHENTICATION FOR RE-KEY REQUESTS
 
@@ -437,7 +448,7 @@ No stipulation.
 I&A for revocation requests depends on how the request is made and by whom:
 
 - depending on the certificate request channel, the Subscriber can request the revocation of their certificate online, on a 24x7 basis, by accessing:
-  - the Actalis’ portal, using the authentication credentials provided to them upon issuance of the certificate, or,
+  - the Actalis’ portal, using the authentication credentials provided to them upon issuance of the certificate; or,
   - a Reseller’s portal, using the related authentication credentials;
 - an Enterprise RA can request the revocation of their own certificates, in the circumstances indicated in this CPS, either interactively from an Actalis portal, or programmatically by calling an appropriate API, subject to strong authentication of the operator/caller;
 - a Reseller can request the revocation of certificates they ordered, in the circumstances indicated in this CPS, by calling an appropriate API, subject to strong client authentication.
@@ -543,11 +554,13 @@ Renewal of a certificate means the issuing of a new certificate containing the s
 
 Generally speaking, the same criteria and requirements apply to renewal as to the initial application for a certificate.
 
+Renewal may or may not be supported, depending on the request channel, the type of certificate, and other factors. Where it is supported, renewal can typically only be requested within a specific time window prior to the expiration of the current certificate, and it may require the Applicant to provide a new public key.
+
 For renewal purposes, Actalis may reuse completed validations and/or supporting evidence performed in accordance with Section 3.2, subject to the limitations set out in the [SMBR].
 
 ### 4.6.1 Circumstance for certificate renewal
 
-See section 4.1.1.
+As in the case of the initial request for a certificate.
 
 ### 4.6.2 Who may request renewal
 
@@ -555,7 +568,7 @@ See section 4.1.1.
 
 ### 4.6.3 Processing certificate renewal requests
 
-See section 4.1.2.
+See section 4.2.
 
 ### 4.6.4 Notification of new certificate issuance to subscriber
 
@@ -684,7 +697,7 @@ No stipulation.
 
 ### 4.9.5 Time within CA must process the revocation request
 
-The provisions of §4.9.5 of the \[SMBR] apply.
+The provisions of §4.9.5 of the [SMBR] apply.
 
 ### 4.9.6 Revocation checking requirement for relying parties
 
@@ -694,7 +707,7 @@ No stipulation.
 
 ### 4.9.7 CRL issuance frequency
 
-The provisions of §4.9.7 of the \[SMBR] apply. In particular, the CRL is regenerated and republished every 24 hours, even in the absence of new certificate status changes after the last CRL issuance.
+The provisions of §4.9.7 of the [SMBR] apply. In particular, the CRL is regenerated and republished every 24 hours, even in the absence of new certificate status changes after the last CRL issuance.
 
 ### 4.9.8 Maximum latency for CRLs
 
@@ -852,7 +865,7 @@ As regards the logical access to the CA systems, identification is based on the 
 
 ### 5.2.4 Roles requiring separation of duties
 
-Some persons may hold multiple roles provided that this does not prejudice the security and trustworthiness of the PKI and is not prohibited by applicable regulations and standards. In particular, the Validation Specialist and Registration & Revocation Officer roles may be assigned the the same person(s).
+Some persons may hold multiple roles provided that this does not prejudice the security and trustworthiness of the PKI and is not prohibited by applicable regulations and standards. In particular, the Validation Specialist and Registration & Revocation Officer roles may be assigned the same person(s).
 
 Individuals serving as Internal Auditors shall not perform or hold any other Trusted Role.
 
@@ -862,7 +875,7 @@ See also section 5.2.2.
 
 ### 5.3.1 Qualifications, experience, and clearance requirements
 
-Actalis ensures that the personnel assigned to its CA services are adequately competent for the tasks assigned to them, based on appropriate education, training, skills, and experience, and that they are free from conflicts of interest that may compromise the necessary impartiality and respect of the procedures. In particular, with reference to the trusted roles, the required characteristics and skills are described in the "job description" company document.
+Actalis ensures that the personnel assigned to its CA services are adequately competent for the tasks assigned to them, based on appropriate education, training, skills, and experience, and that they are free from conflicts of interest that may compromise the necessary impartiality and compliance with the procedures. In particular, with reference to the trusted roles, the required characteristics and skills are described in the "job description" company document.
 
 In the case of new recruitments, Actalis always reserves the right to assess what type of training is necessary in relation to the tasks to be assigned, the existing qualifications and experience, and provides where necessary for the inclusion of the resource in a training plan.
 
@@ -904,7 +917,7 @@ Personnel in trusted roles are provided with the documentation necessary to perf
 
 The CA and any Delegated Third Parties shall record all the details related to certificate requests, issuances, and subsequent management (e.g. revocation), and make these records available to the CA auditors. For each event, information shall be recorded about event type, date and time of occurrence, the associated data (depending on event type), the personnel involved (if applicable), and possibly other information depending on event type.
 
-At least the following events shall be logged, in line with section 5.4.1 of the \[SMBR\]:
+At least the following events shall be logged, in line with section 5.4.1 of the [SMBR]:
 
 - CA key lifecycle management events;
 - CA and Subscriber certificate life cycle management events;
@@ -986,7 +999,7 @@ No stipulation.
 
 ### 5.6.2 Subordinate CA
 
-At least 2 years before the end of the validity of the current certification key (Subordinate CA key), a new key pair will be generated and the corresponding certificate will be made available to Subscribers and Relying Parties as described in section 6.1.4. From that moment on, Subscriber certificates and related CRLs will be signed with the new Sub CA key.
+At least 2 years before the end of the validity of the current certification key (Subordinate CA key), a new key pair will be generated and the corresponding certificate will be made available to Subscribers and Relying Parties as described in section 6.1.4. From that moment on, Subscriber certificates and related CRLs will be signed with the new Subordinate CA key.
 
 ## 5.7 Compromise and disaster recovery
 
@@ -1028,7 +1041,7 @@ Finally, unless the CA is to be terminated, a new CA key pair will be generated 
 
 ### 5.7.4 Business continuity capabilities after a disaster
 
-Actalis primary systems are deployed in two separate facilities (see section 5.1), each of which is capable of operating the CA systems independently. In the event that a disaster entirely disables the primary systems, Actalis’ CA operations will fail over to a third one with restricted functionality. See also section 5.7.1.
+Actalis' primary systems are deployed in two separate facilities (see section 5.1), each of which is capable of operating the CA systems independently. In the event that a disaster entirely disables the primary systems, Actalis’ CA operations will fail over to a third one with restricted functionality. See also section 5.7.1.
 
 ## 5.8 CA or RA termination
 
@@ -1070,7 +1083,7 @@ See also §6.1.2 below.
 
 ### 6.1.2 Private key delivery to subscriber
 
-Depending on the specific certificate request procedure or channel used, the Subscriber's Private Key may be generated by CA on request by the Applicant. In such a case, the private key is provided to the Subscriber together with the corresponding certificate within a single PKCS# 12 file [PFX].
+Depending on the specific certificate request procedure or channel used, the Subscriber's Private Key may be generated by CA on request by the Applicant. In such a case, the private key is provided to the Subscriber together with the corresponding certificate within a single PKCS#12 file [PFX].
 
 The private key within the PKCS#12 file is encrypted by a password-based encryption algorithm ensuring at least 128 bits of cipher strength, using a random password of suitable length and complexity, in accordance with the [SMBR].
 
@@ -1095,9 +1108,9 @@ For RSA key pairs, Actalis SHALL ensure that:
 
 For ECDSA key pairs, Actalis SHALL ensure that:
 
-- the key represents a valid point on the NIST P‐256, P‐384, or P‐521 elliptic curve.
+- the key represents a valid point on the NIST P‐256 (\*), P‐384, or P‐521 elliptic curve.
 
-**Note**: the NIST P-256 curve will no longer be used or accepted as of March 15, 2027.
+(\*) The NIST P-256 curve will no longer be used or accepted as of March 15, 2027.
 
 Algorithms other than RSA and ECDSA are not currently supported.
 
@@ -1164,12 +1177,13 @@ No stipulation.
 
 ### 6.3.2 Certificate operational periods and key pair usage periods
 
-Subject to further limitations by the applicable Root Programs, the maximum validity period of certificates shall be like follows:
+Subject to further limitations by the applicable Root Programs, the maximum validity period of certificates shall be as follows:
 
 | Type of certificate         | Maximum validity                                     |
 |:--------------------------- |:---------------------------------------------------- |
 | Subscriber certificates     | 825 days                                             |
 | Subordinate CA certificates | Equal to or shorter than that of the issuing Root CA |
+| Cross Certificates          | Equal to or shorter than that of the issuing Root CA |
 | Root CA certificates        | 25 years                                             |
 
 ## 6.4 ACTIVATION DATA
@@ -1296,11 +1310,11 @@ For ECC-based certificate chains:
 | Validity                         | \<According to section 6.3.2>                                           |
 | Subject                          | CN = Actalis SMIME ECC Root CA 2025 <br> O = Actalis S.p.A. <br> C = IT |
 | SubjectPublicKeyInfo             | \<ECC public key of 384 bits>                                           |
-| SignatureValue                   | <Root CA signature>                                                     |
+| SignatureValue                   | \<Root CA signature>                                                    |
 | **Extension**                    | **Value**                                                               |
 | Basic Constraints                | Critical: CA=true                                                       |
-| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                             |
-| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                             |
+| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                              |
+| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                              |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                          |
 | ExtendedKeyUsage (EKU)           | \<not included>                                                         |
 | CertificatePolicies              | \<not included>                                                         |
@@ -1322,8 +1336,8 @@ For RSA-based certificate chains:
 | SignatureValue                   | \<Root CA signature>                                                  |
 | **Extension**                    | **Value**                                                             |
 | Basic Constraints                | Critical: CA=true                                                     |
-| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                           |
-| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                           |
+| AuthorityKeyIdentifier (AKI)     | \<SHA-1 of the public key>                                            |
+| SubjectKeyIdentifier (SKI)       | \<SHA-1 of the public key>                                            |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                        |
 | ExtendedKeyUsage (EKU)           | \<not included>                                                       |
 | CertificatePolicies              | \<not included>                                                       |
@@ -1335,26 +1349,26 @@ For RSA-based certificate chains:
 
 Actalis’ Cross Certificates have the following profile:
 
-| **Field**                        | **Value**                                                                                         |
-|:-------------------------------- |:------------------------------------------------------------------------------------------------- |
-| Version                          | V3 (2)                                                                                            |
-| SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                        |
-| Signature                        | sha512WithRSAEncryption (1.2.840.113549.1.1.13)                                                   |
-| Issuer                           | CN = Actalis Authentication Root CA <br> O = Actalis S.p.A./03358520967 <br> L= Milan <br> C = IT |
-| Validity                         | \<According to section 6.3.2>                                                                     |
-| Subject                          | CN = Actalis SMIME RSA Root CA 2025 <br> O = Actalis S.p.A. <br> C = IT                           |
-| SubjectPublicKeyInfo             | \<RSA public key of 4096 bits>                                                                    |
-| SignatureValue                   | <Root CA signature>                                                                              |
-| **Extension**                    | **Value**                                                                                         |
-| Basic Constraints                | Critical: CA=true                                                                                 |
-| AuthorityKeyIdentifier (AKI)     | \<Same value as the Root CA SKI extension>                                                        |
-| SubjectKeyIdentifier (SKI)       | \<public key SHA1-digest>                                                                         |
-| KeyUsage                         | Critical: keyCertSign, cRLSign                                                                    |
-| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br> emailProtection (1.3.6.1.5.5.7.3.4)                          |
-| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy)                                                               |
-| SubjectAlternativeName (SAN)     | \<not included>                                                                                   |
-| AuthorityInformationAccess (AIA) | <HTTP address of OCSP responder>                                                                |
-| CRLDistributionPoints (CDP)      | <HTTP address to access the ARL>                                                                |
+| **Field**                        | **Value**                                                                                              |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------ |
+| Version                          | V3 (2)                                                                                                 |
+| SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                             |
+| Signature                        | sha512WithRSAEncryption (1.2.840.113549.1.1.13)                                                        |
+| Issuer                           | CN = Actalis Authentication Root CA <br> O = Actalis S.p.A./03358520967 <br> L= Milan <br> C = IT      |
+| Validity                         | \<According to section 6.3.2>                                                                          |
+| Subject                          | CN = Actalis SMIME RSA Root CA 2025 <br> O = Actalis S.p.A. <br> C = IT                                |
+| SubjectPublicKeyInfo             | \<RSA public key of 4096 bits>                                                                         |
+| SignatureValue                   | \<Root CA signature>                                                                                   |
+| **Extension**                    | **Value**                                                                                              |
+| Basic Constraints                | Critical: CA=true                                                                                      |
+| AuthorityKeyIdentifier (AKI)     | \<Same value as the Root CA SKI extension>                                                             |
+| SubjectKeyIdentifier (SKI)       | \<public key SHA1-digest>                                                                              |
+| KeyUsage                         | Critical: keyCertSign, cRLSign                                                                         |
+| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br> emailProtection (1.3.6.1.5.5.7.3.4)                               |
+| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
+| SubjectAlternativeName (SAN)     | \<not included>                                                                                        |
+| AuthorityInformationAccess (AIA) | ocsp: \<HTTP address of OCSP responder><br/>(Optional) caIssuers: \<HTTP address of the Root CA>       |
+| CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                      |
 
 #### 7.1.2.3 Subordinate CA certificates
 
@@ -1380,7 +1394,7 @@ The certificate of the subordinate CAs, used to sign end-entity certificates, ha
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                         |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>CPS-URI = \<HTTP link to Actalis’ legal repository>                     |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                                  |
-| AuthorityInformationAccess (AIA) | \<HTTP address of OCSP responder>                                                                                |
+| AuthorityInformationAccess (AIA) | ocsp: \<HTTP address of OCSP responder>                                                                          |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>, <br>\<LDAP address to access the ARL>                                         |
 
 **New hierarchies**
@@ -1403,9 +1417,9 @@ For RSA-based certificate chains:
 | SubjectKeyIdentifier (SKI)       | \<public key SHA1-digest>                                                                               |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                                                          |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
-| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>CPS-URI = \<HTTP link to Actalis’ legal repository>            |
+| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br> caIssuers: <HTTP address of the Root CA>                |
+| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br>caIssuers: <HTTP address of the Root CA>                     |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 For ECC-based certificate chains:
@@ -1426,9 +1440,9 @@ For ECC-based certificate chains:
 | SubjectKeyIdentifier (SKI)       | \<public key SHA1-digest>                                                                               |
 | KeyUsage                         | Critical: keyCertSign, cRLSign                                                                          |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
-| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>CPS-URI = \<HTTP link to Actalis’ legal repository>            |
+| CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br> caIssuers: <HTTP address of the Root CA>                |
+| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br>caIssuers: <HTTP address of the Root CA>                     |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 #### 7.1.2.4 Subscriber certificates
@@ -1439,26 +1453,26 @@ All subscriber certificates comply with the [SMBR] provisions for “Multipurpos
 
 The profile of MV subscriber certificates is as follows:
 
-| **Field**                        | **Value**                                                                                                                |
-|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------------ |
-| Version                          | V3 (2)                                                                                                                   |
-| SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                               |
-| Signature                        | \<Subordinate CA signature algorithm>                                                                                    |
-| Issuer                           | \<Subject of the Subordinate CA>                                                                                         |
-| Validity                         | \<According to section 6.3.2>                                                                                            |
-| Subject                          | CN = \<Email address of the Subscriber>                                                                                  |
-| SubjectPublicKeyInfo             | \<According to sections 6.1.5 and 6.1.6>                                                                                 |
-| SignatureValue                   | \<Subordinate CA signature value>                                                                                        |
-| **Extension**                    | **Value**                                                                                                                |
-| Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                            |
-| AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                  |
-| SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                       |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                          |
-| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), emailProtection (1.3.6.1.5.5.7.3.4)                                                      |
-| CertificatePolicies              | CABF mailbox-validated multipurpose (2.23.140.1.5.1.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository> |
-| SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                            |
-| AuthorityInformationAccess (AIA) | id-ad-ocsp: \<URL of OCSP responder>, <br> id-ad-caIssuers: \<URL of Issuing CA>                                         |
-| CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                   |
+| **Field**                        | **Value**                                                                                                                 |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------------- |
+| Version                          | V3 (2)                                                                                                                    |
+| SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                                                                |
+| Signature                        | \<Subordinate CA signature algorithm>                                                                                     |
+| Issuer                           | \<Subject of the Subordinate CA>                                                                                          |
+| Validity                         | \<According to section 6.3.2>                                                                                             |
+| Subject                          | CN = \<Email address of the Subscriber>                                                                                   |
+| SubjectPublicKeyInfo             | \<According to sections 6.1.5 and 6.1.6>                                                                                  |
+| SignatureValue                   | \<Subordinate CA signature value>                                                                                         |
+| **Extension**                    | **Value**                                                                                                                 |
+| Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                             |
+| AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                   |
+| SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                        |
+| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                         |
+| ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), emailProtection (1.3.6.1.5.5.7.3.4)                                                       |
+| CertificatePolicies              | CABF mailbox-validated multipurpose (2.23.140.1.5.1.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
+| SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                             |
+| AuthorityInformationAccess (AIA) | id-ad-ocsp: \<URL of OCSP responder>, <br> id-ad-caIssuers: \<URL of Issuing CA>                                          |
+| CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                    |
 
 ##### 7.1.2.4.2 Organization Validated (OV)
 
@@ -1478,9 +1492,9 @@ The profile of OV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: CA=FALSE                                                                                                                                                                                                                                                                                                          |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                                                                                |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                     |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                                                                        |
+| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                                                                      |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2),<br> emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                |
-| CertificatePolicies              | CABF organization-validated multipurpose (2.23.140.1.5.2.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                                                                          |
+| CertificatePolicies              | CABF organization-validated multipurpose (2.23.140.1.5.2.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                                                                         |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                                                                                                                                                                                                                                          |
 | AuthorityInformationAccess (AIA) | caIssuers: \<URL of the issuing CA><br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                                                                                  |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                                                                                 |
@@ -1503,9 +1517,9 @@ The profile of SV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                                                                                                                                                                                                                              |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| CertificatePolicies              | CABF sponsor-validated multipurpose (2.23.140.1.5.3.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                                                                                                                                                                                                                                       |
+| CertificatePolicies              | CABF sponsor-validated multipurpose (2.23.140.1.5.3.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                                                                                                                                                                                                                                      |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | AuthorityInformationAccess (AIA) | caIssuers: \<URL of the issuing CA>, <br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -1528,9 +1542,9 @@ The profile of IV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                                                                                                                                                                                      |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                            |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                 |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only)                                                                                                                                                                                                                    |
+| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                  |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                            |
-| CertificatePolicies              | CABF individual-validated multipurpose (2.23.140.1.5.4.2)<br/>(Optional) CPS-URI = <HTTP link to Actalis’ legal repository>                                                                                                                                                        |
+| CertificatePolicies              | CABF individual-validated multipurpose (2.23.140.1.5.4.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                       |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                      |
 | AuthorityInformationAccess (AIA) | caIssuers:\<URL of the issuing CA> <br>ocsp: \<URL of OCSP responder>                                                                                                                                                                                                              |
 | CRLDistributionPoints (CDP)      | \<HTTP URL of the CRL>                                                                                                                                                                                                                                                             |
@@ -1556,8 +1570,10 @@ CRLs and OCSP responses are signed using one of the following algorithms, depend
 |:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
-| ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
+| ecdsa-with-SHA256 (\*)  | 1.2.840.10045.4.3.2   |
 | ecdsa-with-SHA384       | 1.2.840.10045.4.3.3   |
+
+(\*) See also §6.1.5.
 
 ### 7.1.4 Name forms
 
@@ -1605,7 +1621,7 @@ Actalis issues version 2 CRLs.
 
 ### 7.2.2 CRL and CRL entry extensions
 
-Depending on the cause of revocation, CRL entries may contain one of the following reasonCodes in their CRLReason extension, according to section 7.2 of the \[SMBR\]:
+Depending on the cause of revocation, CRL entries may contain one of the following reasonCodes in their CRLReason extension, according to section 7.2 of the [SMBR]:
 
 - keyCompromise (1);
 - affiliationChanged (3);
@@ -1638,7 +1654,7 @@ The compliance of the Actalis’ CA services to this CP, to Regulation (EU) No. 
 
 ## 8.2 Identity and qualification of assessor
 
-Audits on the CA are carried out by a Conformity Assessment Body (CAB) accredited in compliance with Regulation (EC) no. 765/2008, through personnel qualified and competent on the subject of conformity assessments, according to the ETSI EN 319 403 norm, of Trust Service Providers and the related trust services provided under the eIDAS Regulation. Any second part audits are also performed by accredited bodies in compliance with Regulation (EC) no. 765/200 8.
+Audits on the CA are carried out by a Conformity Assessment Body (CAB) accredited in compliance with Regulation (EC) no. 765/2008, through personnel qualified and competent on the subject of conformity assessments, according to the ETSI EN 319 403 norm, of Trust Service Providers and the related trust services provided under the eIDAS Regulation. Any second party audits are also performed by accredited bodies in compliance with Regulation (EC) no. 765/2008.
 
 ## 8.3 Assessor's relationship to assessed entity
 
