@@ -45,17 +45,17 @@ The Actalis PKI (Public Key Infrastructure), which the S/MIME certificate issuan
 
 The **Root CA** is used for issuing Subordinate CA certificates and related CRLs only, and is kept off-line when not in use.
 
-The **Subordinate CA**s (SubCAs in short) are the CAs that issue end-user certificates.
+The **Subordinate CA**s (Sub CAs in short) are the CAs that issue end-user certificates.
 
 In particular, to date there are:
 
-- A legacy hierarchy based on the single multi-purpose Root CA “Actalis Authentication Root CA”, included in the main root certificate stores, currently in use. Under this single Root CA, various Sub-CAs operate that issue different types of certificates (TLS Server, Code Signing, S/MIME, etc.);
+- A legacy hierarchy based on the single multi-purpose Root CA “Actalis Authentication Root CA”, included in the main root certificate stores, currently in use. Under this single Root CA, various Sub CAs operate that issue different types of certificates (TLS Server, Code Signing, S/MIME, etc.);
 
 - New hierarchies based on single-purpose Root CAs detailed below, which are currently not included in the main root certificate stores. These hierarchies are intended to replace the legacy structure, forming the basis for the structured migration of certificates. The new hierarchies are specific to the type of certificate (TLS Server, Code Signing, S/MIME, etc.).
 
 Some of the Root CAs upon which the new hierarchies are based have been cross-certified by the multipurpose Root CA; this allows the Sub CAs under these new Root CAs to issue valid certificates, pending the inclusion of the new Root CAs in all major root certificate programs.
 
-Within the scope of the service described in this document, both the Root CA and SubCA roles are fulfilled by the Italian company Actalis S.p.A. (hereinafter referred to as “Actalis”), identified as follows:
+Within the scope of the service described in this document, both the Root CA and Sub CA roles are fulfilled by the Italian company Actalis S.p.A. (hereinafter referred to as “Actalis”), identified as follows:
 
 ```
 Company name: Actalis S.p.A.
@@ -137,7 +137,7 @@ Four types of S/MIME certificates are covered by this CPS according to the [SMBR
   organization (legal person), contains both an individual identity (personal name) and an
   organization’s identity in addition to an email address.
 
-All these types of certificates are _mainly_ intended for **signing and/or encrypting email** messages according to the S/MIME standard [SMIME], typically by means of a suitable email application, where the ability to perform encryption depends on the type of key (algorithm).
+All these types of certificates are _mainly_ intended for **signing and/or encrypting email** messages according to the S/MIME standard [SMIME], typically by means of a suitable email application, where the ability to perform encryption depends on the type of key (algorithm) and certificate profile.
 
 A non-committal list of supported email clients can be found on the Actalis’ website at the following URL: https://guide.actalis.com/smime/documentation. Applicants are supposed to review that list before requesting Actalis’ S/MIME certificates.
 
@@ -202,6 +202,7 @@ This CPS is reviewed and updated at least yearly.
 
 | Acronym | Meaning                                      |
 |:------- |:-------------------------------------------- |
+| ACME    | Automatic Certificate Management Environment |
 | ARL     | Authority Revocation List                    |
 | CA      | Certification Authority (see CSP)            |
 | CAA     | Certification Authority Authorization        |
@@ -217,6 +218,8 @@ This CPS is reviewed and updated at least yearly.
 | CSR     | Certificate Signing Request                  |
 | DMZ     | De-Militarized Zone                          |
 | DN      | Distinguished Name                           |
+| DNS     | Domain Name System                           |
+| DNSSEC  | DNS Security Extensions                      |
 | DTP     | Delegated Third Party                        |
 | FQDN    | Fully Qualified Domain Name                  |
 | HSM     | Hardware Security Module                     |
@@ -272,11 +275,13 @@ Publicly-Trusted S/MIME Certificates” (https://cabforum.org/smime-br/)
 
 [PFW] [RFC 3647](https://www.rfc-editor.org/rfc/rfc3647.txt): “Internet X.509 Public Key Infrastructure Certificate Policy and Certification Practices Framework”, November 2003.
 
-[PFX] [RFC 7292](rfc-editor.org/rfc/rfc7292.txt): “PKCS#12: Personal Information Exchange Syntax v1.1”, July 2014.
+[PFX] [RFC 7292](https://rfc-editor.org/rfc/rfc7292.txt): “PKCS#12: Personal Information Exchange Syntax v1.1”, July 2014.
 
 [X509] [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.txt): “Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile”, May 2008.
 
 [SMIME] [RFC 5751](https://www.rfc-editor.org/rfc/rfc5751.txt): “Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 3.2 Message Specification”, January 2010.
+
+[ACME] [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555.txt), "Request for Comments: 8555, "Automatic Certificate Management Environment (ACME)", March 2019.
 
 [TLS] [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.txt): “The Transport Layer Security (TLS) Protocol Version 1.3”, August 2018.
 
@@ -554,13 +559,11 @@ Renewal of a certificate means the issuing of a new certificate containing the s
 
 Generally speaking, the same criteria and requirements apply to renewal as to the initial application for a certificate.
 
-Renewal may or may not be supported, depending on the request channel, the type of certificate, and other factors. Where it is supported, renewal can typically only be requested within a specific time window prior to the expiration of the current certificate, and it may require the Applicant to provide a new public key.
-
-For renewal purposes, Actalis may reuse completed validations and/or supporting evidence performed in accordance with Section 3.2, subject to the limitations set out in the [SMBR].
+Renewal may or may not be supported, depending on the request channel, the type of certificate, and other factors.
 
 ### 4.6.1 Circumstance for certificate renewal
 
-As in the case of the initial request for a certificate.
+Where it is supported, renewal can typically only be requested within a specific time window prior to the expiration of the current certificate, and it generally requires the Applicant to provide a new public key.
 
 ### 4.6.2 Who may request renewal
 
@@ -568,7 +571,9 @@ See section 4.1.1.
 
 ### 4.6.3 Processing certificate renewal requests
 
-See section 4.2.
+For renewal purposes, Actalis may reuse completed validations and/or supporting evidence performed in accordance with Section 3.2, subject to the limitations set out in the [SMBR].
+
+See also section 4.2.
 
 ### 4.6.4 Notification of new certificate issuance to subscriber
 
@@ -1108,9 +1113,7 @@ For RSA key pairs, Actalis SHALL ensure that:
 
 For ECDSA key pairs, Actalis SHALL ensure that:
 
-- the key represents a valid point on the NIST P‐256 (\*), P‐384, or P‐521 elliptic curve.
-
-(\*) The NIST P-256 curve will no longer be used or accepted as of March 15, 2027.
+- the key represents a valid point on the NIST P‐256, P‐384, or P‐521 elliptic curve.
 
 Algorithms other than RSA and ECDSA are not currently supported.
 
@@ -1244,7 +1247,7 @@ No stipulation.
 
 ## 6.7 NETWORK SECURITY CONTROLS
 
-Access to the CA on-line hosts is protected by high quality firewalls that guarantee an adequate filtering of the incoming connections and implement intrusion detection functionalities. Before the firewalls, a series of routers that implement suitable ACLs (Access Control List) constitute further protection. All the communication ports of the certification servers that are not used are disabled. Only those ports are active which support the protocols and functions required for the operation and functionality of the service.
+Access to the CA on-line hosts is protected by high quality firewalls that guarantee an adequate filtering of the incoming connections and implement intrusion detection functionalities. Before the firewalls, a series of routers that implement suitable Access Control Lists (ACLs) constitute further protection. All the communication ports of the certification servers that are not used are disabled. Only those ports are active which support the protocols and functions required for the operation and functionality of the service.
 
 In order to strengthen the filter against unwanted communications, the entire certification system is split-up into an external zone, internal zone and a De-Militarized Zone (DMZ). Sensitive systems are deployed on the internal zone and cannot be directly accessed from the external zone.
 
@@ -1419,7 +1422,7 @@ For RSA-based certificate chains:
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br>caIssuers: <HTTP address of the Root CA>                     |
+| AuthorityInformationAccess (AIA) | ocsp: \<HTTP address of OCSP responder> <br>caIssuers: \<HTTP address of the Root CA>                   |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 For ECC-based certificate chains:
@@ -1442,7 +1445,7 @@ For ECC-based certificate chains:
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br/>emailProtection (1.3.6.1.5.5.7.3.4)                                |
 | CertificatePolicies              | PolicyOID = 2.5.29.32.0 (anyPolicy), <br>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
 | SubjectAlternativeName (SAN)     | \<not included>                                                                                         |
-| AuthorityInformationAccess (AIA) | ocsp: <HTTP address of OCSP responder> <br>caIssuers: <HTTP address of the Root CA>                     |
+| AuthorityInformationAccess (AIA) | ocsp: \<HTTP address of OCSP responder> <br>caIssuers: \<HTTP address of the Root CA>                   |
 | CRLDistributionPoints (CDP)      | \<HTTP address to access the ARL>                                                                       |
 
 #### 7.1.2.4 Subscriber certificates
@@ -1467,7 +1470,7 @@ The profile of MV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                             |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                   |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                        |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                         |
+| KeyUsage                         | Critical: digitalSignature, <br/>keyEncipherment (for RSA keys only), <br/>keyAgreement (for ECC keys only)               |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), emailProtection (1.3.6.1.5.5.7.3.4)                                                       |
 | CertificatePolicies              | CABF mailbox-validated multipurpose (2.23.140.1.5.1.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository> |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                             |
@@ -1492,7 +1495,7 @@ The profile of OV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: CA=FALSE                                                                                                                                                                                                                                                                                                          |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                                                                                |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                     |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                                                                      |
+| KeyUsage                         | Critical: digitalSignature, <br/>keyEncipherment (for RSA keys only), <br/>keyAgreement (for ECC keys only)                                                                                                                                                                                                                            |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2),<br> emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                |
 | CertificatePolicies              | CABF organization-validated multipurpose (2.23.140.1.5.2.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                                                                         |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<Email address of the Subscriber>                                                                                                                                                                                                                                                                                          |
@@ -1517,7 +1520,7 @@ The profile of SV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                                                                                                                                                                                                                              |
+| KeyUsage                         | Critical: digitalSignature, <br/>keyEncipherment (for RSA keys only), <br/>keyAgreement (for ECC keys only)                                                                                                                                                                                                                                                                                                                                                                                    |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | CertificatePolicies              | CABF sponsor-validated multipurpose (2.23.140.1.5.3.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                                                                                                                                                                                                                                      |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -1542,7 +1545,7 @@ The profile of IV subscriber certificates is as follows:
 | Basic Constraints                | (Optional) Critical: cA=FALSE                                                                                                                                                                                                                                                      |
 | AuthorityKeyIdentifier (AKI)     | KeyID=\<SHA1 hash of the CA public key>                                                                                                                                                                                                                                            |
 | SubjectKeyIdentifier (SKI)       | \<SHA1 hash of Subject public key>                                                                                                                                                                                                                                                 |
-| KeyUsage                         | Critical: digitalSignature, keyEncipherment (for RSA keys only), keyAgreement (for ECC keys only)                                                                                                                                                                                  |
+| KeyUsage                         | Critical: digitalSignature, <br/>keyEncipherment (for RSA keys only), <br/>keyAgreement (for ECC keys only)                                                                                                                                                                        |
 | ExtendedKeyUsage (EKU)           | clientAuth (1.3.6.1.5.5.7.3.2), <br>emailProtection (1.3.6.1.5.5.7.3.4)                                                                                                                                                                                                            |
 | CertificatePolicies              | CABF individual-validated multipurpose (2.23.140.1.5.4.2)<br/>(Optional) CPS-URI = \<HTTP link to Actalis’ legal repository>                                                                                                                                                       |
 | SubjectAlternativeName (SAN)     | rfc822Name=\<email address of the subscriber>                                                                                                                                                                                                                                      |
@@ -1570,10 +1573,8 @@ CRLs and OCSP responses are signed using one of the following algorithms, depend
 |:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
-| ecdsa-with-SHA256 (\*)  | 1.2.840.10045.4.3.2   |
+| ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
 | ecdsa-with-SHA384       | 1.2.840.10045.4.3.3   |
-
-(\*) See also §6.1.5.
 
 ### 7.1.4 Name forms
 
@@ -1861,7 +1862,7 @@ Subject to the foregoing, without prejudice to the assumptions provided for by l
 a) causes of force majeure, fortuitous events, catastrophic events (for example, but not limited to: fires, explosions, strikes, riots, etc.); and/or
 b) tampering or interventions on the Service or on the equipment carried out by the Customer and/or by third parties not authorized by Actalis.
 
-Actalis will not, in any case, be held liable for the use made of the Service in relation to critical situations involving, without limitation, specific risks for the safety of persons, environmental damage, specific risks in relation to mass transport services, the management of nuclear and chemical plants and medical devices; in such cases, Actalis is available to evaluate and negotiate with the Customer a specific "mission critical" agreement with the respective "SLA" (Service Level Agreements).
+Actalis will not, in any case, be held liable for the use made of the Service in relation to critical situations involving, without limitation, specific risks for the safety of persons, environmental damage, specific risks in relation to mass transport services, the management of nuclear and chemical plants and medical devices; in such cases, Actalis is available to evaluate and negotiate with the Customer a specific "mission critical" agreement with the respective Service Level Agreements.
 
 Actalis makes no warranty on the validity and effectiveness, even probative, of the Service or any data, information, message, document or document associated with it or otherwise entered, communicated, transmitted, stored or in any way processed by the Service itself:
 
@@ -1971,7 +1972,7 @@ No stipulation.
 
 # Appendix A - Change History
 
-| Date        | Version | Paragraphs | Changes                                                                                                                                                                                                                                                                         | Author     |
-|:----------- |:------- |:---------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:---------- |
-| 18-Jun-2026 | 1.0     | All        | First version obtained by merging the previous S/MIME Certificate Policy v3.1 with the common parts of the general CPS (which covered all types of Actalis publicly trusted certificates) to obtain a combined CP-CPS, self-consistent and focused on S/MIME certificates only. | AS, FM, NP |
-| XX-Dec-2026 | 1.1     | All        | Correction of typos throughout the document. Clarifications on the methods used for validating control of email addresses. Clarifications about 7x24 capability of receiving Certificate Problem Reports and their handling. Corrected displaced text under 7.1.4.              | AS, NP     |
+| Date        | Version | Paragraphs | Changes                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Author     |
+|:----------- |:------- |:---------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:---------- |
+| 18-Jun-2026 | 1.0     | All        | First version obtained by merging the previous S/MIME Certificate Policy v3.1 with the common parts of the general CPS (which covered all types of Actalis publicly trusted certificates) to obtain a combined CP-CPS, self-consistent and focused on S/MIME certificates only.                                                                                                                                                                                         | AS, FM, NP |
+| XX-Dec-2026 | 1.1     | All        | Correction of typos and inaccuracies throughout the document. Clarifications in §3.2.2 on the methods used for validating control of email addresses. Clarifications in §1.5.2.1 about 24x7 capability of receiving CPRs and their handling. Corrected displaced text under §7.1.4. Added keyAgreement bit in KeyUsage extension for Subscriber certificates with ECC keys in §7.1.2.4. Integrarions in §4.6, §1.4.2, and §1.7. Added missing term definitions in §1.6. | AS, NP     |
