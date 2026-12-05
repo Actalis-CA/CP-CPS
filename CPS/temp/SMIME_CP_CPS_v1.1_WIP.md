@@ -74,7 +74,7 @@ Company e-mail address: info@actalis.it
 At the date of revision of this CPS, the existing Actalis' Root CAs are those identified below; for further details, see also Chapter 7.
 
 | Subject DN                                                                                      | Subject Key ID (Hex)                                        | notBefore         | notAfter          |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------- | ----------------- |
+|:----------------------------------------------------------------------------------------------- |:----------------------------------------------------------- |:----------------- |:----------------- |
 | CN = Actalis Authentication Root CA <br> O = Actalis S.p.A./03358520967 <br> L= Milan <br> C=IT | 52 d8 88 3a c8 9f 78 66 ed 89 f3 7b 38 70 94 c9 02 02 36 d0 | 22 September 2011 | 22 September 2030 |
 | CN = Actalis SMIME ECC Root CA 2025 <br> O = Actalis S.p.A.<br> C=IT                            | 8d 6f bc f6 76 d1 ca 7d 86 dd ab d0 2a 96 99 c8 f1 63 b2 29 | 28 February 2025  | 22 February 2050  |
 | CN = Actalis SMIME RSA Root CA 2025 <br> O = Actalis S.p.A.<br> C=IT                            | f3 ef a2 39 aa 77 3b c2 ad 6a 9f fc 2e 58 00 fe 5b bf 47 51 | 28 February 2025  | 22 February 2050  |
@@ -84,7 +84,7 @@ At the date of revision of this CPS, the existing Actalis' Root CAs are those id
 At the date of revision of this CPS, the existing Actalis Cross Certificates are those identified below; for further details, see also Chapter 7.
 
 | Subject DN                                                         | Subject Key ID (Hex)                                        | notBefore   | notAfter    |
-| ------------------------------------------------------------------ | ----------------------------------------------------------- | ----------- | ----------- |
+|:------------------------------------------------------------------ |:----------------------------------------------------------- |:----------- |:----------- |
 | CN = Actalis SMIME RSA Root CA 2025 <br>O = Actalis S.p.A.<br>C=IT | F3 EF A2 39 AA 77 3B C2 AD 6A 9F FC 2E 58 00 FE 5B BF 47 51 | 07 Aug 2025 | 22 Sep 2030 |
 
 #### 1.3.1.3 Subordinate Certification Authorities
@@ -92,7 +92,7 @@ At the date of revision of this CPS, the existing Actalis Cross Certificates are
 At the date of revision of this CPS, the SubCAs operated by Actalis for issuing S/MIME certificates are those identified below; for further details, see also Chapter 7.
 
 | Subject DN                                                                                                           | Subject Key ID (Hex)                                        | notBefore    | notAfter     |
-| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------ | ------------ |
+|:-------------------------------------------------------------------------------------------------------------------- |:----------------------------------------------------------- |:------------ |:------------ |
 | CN = Actalis Client Authentication CA G3 <br>O = Actalis S.p.A. <br>L = Ponte San Pietro <br>ST = Bergamo <br>C = IT | BE 97 A9 AA 84 BF 80 BF 10 53 7D 09 32 F9 E1 2E 32 1B CF 77 | 6 Jul 2020   | 22 Sep 2030  |
 | CN = Actalis SMIME RSA CA 2025 <br>O = Actalis S.p.A. <br>L = Ponte San Pietro <br>ST = Bergamo<br/>C = IT           | 8d e8 af d2 e4 fe 55 20 49 3f f2 83 22 f0 a0 39 89 22 84 45 | 07 July 2025 | 05 July 2035 |
 | CN = Actalis SMIME ECC CA 2025 <br>O = Actalis S.p.A. <br>L = Ponte San Pietro <br>ST = Bergamo<br/>C = IT           | 49 2f 9b 45 15 a1 5c e6 79 9f c6 39 ff 6e f7 18 47 ec 5d 29 | 07 July 2025 | 05 July 2035 |
@@ -151,7 +151,7 @@ Certificates issued under this CPS may also be used for SSL/TLS client authentic
 
 Any use of the Certificates other than allowed in section 1.4.1 is discouraged and may result in the revocation of the Certificate by Actalis (see also section 4.9.1), depending on the security impact of the use being made of the Certificate.
 
-The use of the Certificates is prohibited if such use is contrary to applicable law. Furthermore, it is forbidden to use the Certificates within critical infrastructures (e.g., defense, healthcare, banking/finance, transport, etc.), in hazardous environments, or for applications requiring fail-safe performance, where any malfunction could directly lead to serious harm to persons or property.
+The use of the Certificates is prohibited if such use is contrary to applicable law. Furthermore, it is forbidden to use the Certificates within critical infrastructures (e.g., defense, healthcare, banking/finance, transport, etc.), in hazardous environments, or for applications requiring fail-safe performance, where any defect in the certificate or a temporary malfunction of the CA services could directly cause serious harm to persons or property.
 
 ## 1.5 POLICY ADMINISTRATION
 
@@ -201,7 +201,7 @@ This CPS is reviewed and updated at least yearly.
 ## 1.6 DEFINITIONS AND ACRONYMS
 
 | Acronym | Meaning                                      |
-| ------- | -------------------------------------------- |
+|:------- |:-------------------------------------------- |
 | ARL     | Authority Revocation List                    |
 | CA      | Certification Authority (see CSP)            |
 | CAA     | Certification Authority Authorization        |
@@ -334,7 +334,7 @@ No stipulation.
 The CA SHALL authenticate the identity attributes of the Subject and their control over the Mailbox Addresses to be included in the S/MIME Certificate according to the requirements of the following sections:
 
 | Certificate Type       | Mailbox Control | Organization Identity | Individual Identity |
-| ---------------------- | --------------- | --------------------- | ------------------- |
+|:---------------------- |:--------------- |:--------------------- |:------------------- |
 | Mailbox-validated      | Section 3.2.2   | N/A                   | N/A                 |
 | Organization-validated | Section 3.2.2   | Section 3.2.3         | N/A                 |
 | Sponsor-validated      | Section 3.2.2   | Section 3.2.3         | Section 3.2.4       |
@@ -346,7 +346,7 @@ When the Subscriber’s private key is generated by Applicant, this latter shall
 
 ### 3.2.2 Validation of mailbox authorization or control
 
-Actalis shall verify that the Applicant controls the email account associated with the Mailbox Address referenced in the Certificate (or has been authorized by the email account holder to act on the account holder’s behalf) by one of the methods described in the following subsections, in compliance with §3.2.2 of the [SMBR]. Not all methods are supported by all certificate request channels.
+Actalis shall verify that the Applicant controls the email account associated with the Mailbox Address referenced in the Certificate (or has been authorized by the email account holder to act on the account holder’s behalf) by one of the methods described in the following subsections, in compliance with §3.2.2 of the [SMBR]. Not all methods are necessarily supported by all certificate request channels.
 
 #### 3.2.2.1 Validating authority over mailbox via domain
 
@@ -1165,7 +1165,7 @@ No stipulation.
 Subject to further limitations by the applicable Root Programs, the maximum validity period of certificates shall be like follows:
 
 | Type of certificate         | Maximum validity                                     |
-| --------------------------- | ---------------------------------------------------- |
+|:--------------------------- |:---------------------------------------------------- |
 | Subscriber certificates     | 825 days                                             |
 | Subordinate CA certificates | Equal to or shorter than that of the issuing Root CA |
 | Root CA certificates        | 25 years                                             |
@@ -1332,7 +1332,7 @@ The certificates of the new dedicated Root CAs have the following profile:
 Actalis’ Cross Certificates have the following profile:
 
 | **Field**                        | **Value**                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                            |
 | SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                        |
 | Signature                        | sha512WithRSAEncryption (1.2.840.113549.1.1.13)                                                   |
@@ -1359,7 +1359,7 @@ The certificate of the subordinate CAs, used to sign end-entity certificates, ha
 **Legacy hierarchy**
 
 | **Field**                        | **Value**                                                                                                        |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:---------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                           |
 | SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                                       |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                                                  |
@@ -1384,7 +1384,7 @@ The certificate of the subordinate CAs, used to sign end-entity certificates, ha
 For RSA-based certificate chains:
 
 | **Field**                        | **Value**                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                  |
 | SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                              |
 | Signature                        | sha512WithRSAEncryption (1.2.840.113549.1.1.13)                                                         |
@@ -1407,7 +1407,7 @@ For RSA-based certificate chains:
 For ECC-based certificate chains:
 
 | **Field**                        | **Value**                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                  |
 | SerialNumber                     | \<includes at least 8 pseudo-random bytes>                                                              |
 | Signature                        | ecdsa-with-SHA384 (1.2.840.10045.4.3.3)                                                                 |
@@ -1436,7 +1436,7 @@ All subscriber certificates comply with the [SMBR] provisions for “Multipurpos
 The profile of MV subscriber certificates is as follows:
 
 | **Field**                        | **Value**                                                                        |
-| -------------------------------- | -------------------------------------------------------------------------------- |
+|:-------------------------------- |:-------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                           |
 | SerialNumber (hex)               | \<Includes at least 8 pseudo-random bytes>                                       |
 | Signature                        | \<Subordinate CA signature algorithm>                                            |
@@ -1540,7 +1540,7 @@ Further Subject attributes and/or extensions may be present in Subscriber certif
 Certificates are normally signed using one of the following algorithms, depending on the type and length of the CA key:
 
 | Algorithm name          | Object Identifier     |
-| ----------------------- | --------------------- |
+|:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
 | ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
@@ -1549,7 +1549,7 @@ Certificates are normally signed using one of the following algorithms, dependin
 CRLs and OCSP responses are signed using one of the following algorithms, depending on the type and length of the CA key:
 
 | Algorithm name          | Object Identifier     |
-| ----------------------- | --------------------- |
+|:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
 | ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
@@ -1952,6 +1952,6 @@ No stipulation.
 # Appendix A - Change History
 
 | Date        | Version | Paragraphs | Changes                                                                                                                                                                                                                                                                         | Author     |
-| ----------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+|:----------- |:------- |:---------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:---------- |
 | 18-Jun-2026 | 1.0     | All        | First version obtained by merging the previous S/MIME Certificate Policy v3.1 with the common parts of the general CPS (which covered all types of Actalis publicly trusted certificates) to obtain a combined CP-CPS, self-consistent and focused on S/MIME certificates only. | AS, FM, NP |
 | XX-Dec-2026 | 1.1     | All        | Correction of typos throughout the document. Clarifications on the methods used for validating control of email addresses. Clarifications about 7x24 capability of receiving Certificate Problem Reports and their handling. Corrected displaced text under 7.1.4.              | AS, NP     |
