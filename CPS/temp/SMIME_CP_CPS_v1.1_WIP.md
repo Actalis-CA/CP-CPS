@@ -605,7 +605,7 @@ Re-keying may or may not be supported, depending on the request channel, the typ
 
 ### 4.7.1 Circumstance for certificate re-key
 
-Re-keying may be necessary, for example, in the event that the private key associated with the current certificate is lost. In such a case, however, the Subscriber must also request the revocation of their current certificate, in accordance with section 4.9.1.1.
+Re-keying may be necessary, for example, in the event that the private key associated with the current certificate is lost.
 
 In any case, re-keying can only be requested before expiration of the current certificate.
 
