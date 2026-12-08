@@ -67,7 +67,7 @@ Actalis manages its PKI hierarchy in accordance with the applicable Root Store P
 
 Some of the Root CAs underlying the new hierarchies have been cross-certified by the multipurpose Root CA, thereby enabling certificate issuance through the Subordinate CAs beneath those new Root CAs.
 
-Within the framework of the service described in this document, the role of Root CA is played by the Italian company Actalis S.p.A. (hereinafter referred to as “Actalis”), identified as follows:
+Within the scope of the service described in this document, both the Root CA and Sub CA roles are fulfilled by the Italian company Actalis S.p.A. (hereinafter referred to as “Actalis”), identified as follows:
 
 ```
 Company name: Actalis S.p.A.
@@ -86,17 +86,17 @@ Company e-mail address: info@actalis.it
 As anticipated, the role of Root CA is played by Actalis. As of the date of revision of this present CPS, Actalis’ Root CA keys are those identified in the following table; for further details, see chapter 7.
 
 | **Subject DN**                                                                               | **SHA-256 Fingerprint**                                          | **notBefore**      | **notAfter**       |
-| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------ | ------------------ |
+|:-------------------------------------------------------------------------------------------- |:---------------------------------------------------------------- |:------------------ |:------------------ |
 | CN = Actalis Authentication Root CA<br>O = Actalis S.p.A./03358520967<br>L = Milan<br>C = IT | 55926084EC963A64B96E2ABE01CE0BA86A64FBFEBCC7AAB5AFC155B37FD76066 | 22 ‎ September ‎2011 | ‎22 ‎ September ‎2030 |
 | CN = Actalis TLS Server ECC Root CA 2025<br>O = Actalis S.p.A.<br>C = IT                     | 4EFAADA2543E1E02666998574B3BAD96AE264088FA5917F75D32E7A609D1869C | 28 February 2025   | ‎22 February 2050   |
 | CN = Actalis TLS Server RSA Root CA 2025<br>O = Actalis S.p.A.<br>C = IT                     | 6D0E47DFDE7CF48308CD4C6C1517DD1AF033DCC72BB0501C04268B03B58A9085 | 28 February 2025   | ‎22 February 2050   |
 
 #### 1.3.1.2 Subordinate Certification Authorities
 
-As of the date of revision of this CPS, the **Subordinate CAs run by Actalis** are those identified in the following table. For further details, see chapter 7.
+As of the date of revision of this CPS, the Subordinate CAs run by Actalis are those identified in the following table. For further details, see chapter 7.
 
 | **Subject DN**                                                                                                                    | **SHA-256 Fingerprint**                                          | **notBefore** | **notAfter**      |
-| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------- | ----------------- |
+|:--------------------------------------------------------------------------------------------------------------------------------- |:---------------------------------------------------------------- |:------------- |:----------------- |
 | CN = Actalis Organization Validated Server CA G3<br>O = Actalis S.p.A.<br>L = Ponte San Pietro<br>S = Bergamo<br>C = IT           | 931AAA1EC9B2BA0FA59A82302F4F830628C86D9B2D2A50A4D1B2CE895C4CC648 | 06 July 2020  | 22 September 2030 |
 | CN = Actalis Extended Validation Server CA G3<br>O = Actalis S.p.A.<br>L = Ponte San Pietro<br>S = Bergamo<br>C = IT              | 124EAAF26F570C4FB4D89F5D61078F15B885345FCAF0C57F3477D8C63B5AB26F | 06 July 2020  | 22 September 2030 |
 | CN = Actalis Domain Validation Server CA G3<br>O = Actalis S.p.A.<br>L = Ponte San Pietro<br>S = Bergamo<br>C = IT                | 3450B6D38290C3CA5D7BB38B71495BBF72C6D0C44DBA292245F9BCA9843A9FFF | 06 July 2020  | 22 September 2030 |
@@ -108,7 +108,7 @@ As of the date of revision of this CPS, the **Subordinate CAs run by Actalis** a
 | CN = Actalis Extended Validation TLS Server RSA CA 2025<br>O = Actalis S.p.A.<br>L = Ponte San Pietro<br>S = Bergamo<br>C = IT    | 8FA40E1594EB493E5D2954F577BB50473A3512F2D203A99B402BBCB608AED73B | 07 July 2025  | 05 July 2035      |
 | CN = Actalis Organization Validated TLS Server RSA CA 2025<br>O = Actalis S.p.A.<br>L = Ponte San Pietro<br>S = Bergamo<br>C = IT | BAE1C37CEE8621A3016AE4E76E36204949DA3160BCE5AE56CF4003860EE3B2CD | 07 July 2025  | 05 July 2035      |
 
-SubCA certificates can be issued, under an Actalis Root CA, for external CAs (i.e., not run by Actalis) upon signing a contract in which the operators of such SubCAs commit, among other things, to fully comply with the CAB Forum Baseline Requirements [BR][^1] , the CCADB policy, and Browser’s root programs, and to undergo an annual compliance audit by an independent and qualified auditor, providing Actalis promptly with the related annual audit reports. Actalis reserves the right to revoke external SubCA certificates, at its sole discretion, if such audits are not provided, or are provided with significant delay, or if they reveal serious issues.
+SubCA certificates may be issued, under an Actalis Root CA, for external CAs (i.e., not run by Actalis) upon signing a contract in which the operators of such SubCAs commit, among other things, to fully comply with the CAB Forum Baseline Requirements [BR][^1] , the CCADB policy, and Browser’s root programs, and to undergo an annual compliance audit by an independent and qualified auditor, providing Actalis promptly with the related annual audit reports. Actalis reserves the right to revoke external SubCA certificates, at its sole discretion, if such audits are not provided, or are provided with significant delay, or if they reveal serious issues.
 
 Actalis notifies Root Store Programs, with the advance notice required by their respective policies, of the issuance of any CA certificate (Subordinate CA or Cross Certificate) that extends the trust boundary of the Root Stores or replaces an unrevoked CA certificate whose Subject CA Owner is not included in the Root Stores. Such certificates are not issued without the prior explicit approval, where required, of the relevant notified Program.
 
@@ -117,7 +117,7 @@ Actalis notifies Root Store Programs, with the advance notice required by their 
 As of the review date of this CPS, the Actalis cross-certificates (cross-certification between the old and new Actalis Root CAs) are those identified below; for further details, see also Chapter 7.
 
 | **Subject DN**                                                           | **SHA-256 Fingerprint**                                          | **notBefore**  | **notAfter**      |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------- | -------------- | ----------------- |
+|:------------------------------------------------------------------------ |:---------------------------------------------------------------- |:-------------- |:----------------- |
 | CN = Actalis TLS Server ECC Root CA 2025<br>O = Actalis S.p.A.<br>C = IT | 471F644699FD038E07D73D6E980586AA232FA7DCAD57380B0C89EDD1DCFDB61E | 07 August 2025 | 22 September 2030‎ |
 | CN = Actalis TLS Server RSA Root CA 2025<br>O = Actalis S.p.A.<br>C = IT | 944D87943C5B47F4DBCE29F55CF92CDA8F27556BE6237D1C51D1B7E574F189D0 | 07 August 2025 | 22 September 2030‎ |
 
@@ -177,7 +177,7 @@ It is assumed that the Applicant possesses the competence and tools necessary to
 The following table shows the **classes** and **policies** of certificates issued under this CPS, and the applicable CAB Forum requirements. Each policy is identified by a specific **OID** (Object Identifier) under the Actalis arc **1.3.159**:
 
 | **Class** | **Certificate policy**                          | **OID**        | **CABF reqs.** |
-| --------- | ----------------------------------------------- | -------------- | -------------- |
+|:--------- |:----------------------------------------------- |:-------------- |:-------------- |
 | EV        | TLS Server EV (Extended Validation)             | 1.3.159.1.17.1 | [BR], [EVGL]   |
 | OV        | TLS Server Wildcard OV (Organization Validated) | 1.3.159.1.19.1 | [BR]           |
 | OV        | TLS Server OV (Organization Validated)          | 1.3.159.1.20.1 | [BR]           |
@@ -259,7 +259,7 @@ This CP/CPS is reviewed and updated at least annually, i.e. within 365 days of t
 ## 1.6 DEFINITIONS AND ACRONYMS
 
 | AgID    | Agenzia per l’Italia Digitale (Agency for a Digital Italy)                             |
-| ------- | -------------------------------------------------------------------------------------- |
+|:------- |:-------------------------------------------------------------------------------------- |
 | ARL     | Authority Revocation List                                                              |
 | CA      | Certification Authority                                                                |
 | CAA     | CA Authorization (a type of DNS record)                                                |
@@ -1384,7 +1384,7 @@ Penetration tests are performed at least annually and following infrastructure o
 Vulnerabilities identified through vulnerability assessments, penetration tests or other means are reviewed, managed and resolved according to their severity and associated risk, within the following maximum resolution times, which include the identification, analysis, response and remediation phases:
 
 | **Severity** | **Maximum resolution time** |
-| ------------ | --------------------------- |
+|:------------ |:--------------------------- |
 | **Critical** | 5 days                      |
 | **High**     | 30 days                     |
 | **Medium**   | 3 months                    |
@@ -1675,7 +1675,7 @@ See section 5.5
 Certificates and private keys shall have a *maximum* operational period according to the following table:
 
 | **Type**                                            | **Priv. key usage period** | **Certificate validity period** |
-| --------------------------------------------------- | -------------------------- | ------------------------------- |
+|:--------------------------------------------------- |:-------------------------- |:------------------------------- |
 | Actalis Authentication Root CA                      | 18 years                   | 20 years                        |
 | Subordinate CA (legacy)                             | 13 years                   | 15 years                        |
 | Root CA issued in 2025                              | No stipulation             | 25 years                        |
@@ -1791,7 +1791,7 @@ The profile of the Root CA certificate is as follows:
 Below is the profile of the *multi-purpose* Root CA certificate:
 
 | **Field**                        | **Value**                                                                                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:-------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                       |
 | SerialNumber                     | 57:0A:11:97:42:C4:E3:CC                                                                      |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                              |
@@ -1818,7 +1818,7 @@ Below are the profiles of the *single-purpose* Root CA certificates:
 **In the case of RSA keys**
 
 | **Field**                        | **Value**                                                                         |
-| -------------------------------- | --------------------------------------------------------------------------------- |
+|:-------------------------------- |:--------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                            |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                   |
 | Signature                        | sha512WithRSAEncryption (1.2.840.113549.1.1.13)                                   |
@@ -1843,7 +1843,7 @@ Where &lt;purpose&gt; is, for example, “TLS Server ECC”, “SMIME RSA”, et
 **In the case of ECC keys**
 
 | **Field**                        | **Value**                                                                         |
-| -------------------------------- | --------------------------------------------------------------------------------- |
+|:-------------------------------- |:--------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                            |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                   |
 | Signature                        | ecdsa-with-SHA384 (1.2.840.10045.4.3.3)                                           |
@@ -1874,7 +1874,7 @@ The profile of Sub CA certificates is as follows.
 ###### 7.1.2.2.1.1 Legacy hierarchy
 
 | **Field**                        | **Value**                                                                                                          |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------ |
 | Version                          | V3 (2)                                                                                                             |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                                    |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                                                    |
@@ -1897,7 +1897,7 @@ The profile of Sub CA certificates is as follows.
 ###### 7.1.2.2.1.2 New hierarchies
 
 | **Field**                        | **Value**                                                                                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------------------------ |
 | Version                          | V3 (2)                                                                                                                               |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                      |
 | Signature                        | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                               |
@@ -1926,7 +1926,7 @@ The certificates of the subordinate CAs have the following profile.
 ###### 7.1.2.2.2.1 Legacy hierarchy
 
 | **Field**                        | **Value**                                                                                                |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:-------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                   |
 | SerialNumber                     | &lt; includes at least 8 pseudo-random bytes &gt;                                                        |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                                          |
@@ -1953,7 +1953,7 @@ The certificates of the subordinate CAs have the following profile.
 ###### 7.1.2.2.3.1 Legacy hierarchy
 
 | **Field**                        | **Value**                                                                                                               |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:----------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                  |
 | SerialNumber                     | &lt; includes at least 8 pseudo-random bytes&gt;                                                                        |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                                                         |
@@ -1976,7 +1976,7 @@ The certificates of the subordinate CAs have the following profile.
 ###### 7.1.2.2.3.2 New hierarchies
 
 | **Field**                        | **Value**                                                                                                                                  |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------------------------------------------ |
 | Version                          | V3 (2)                                                                                                                                     |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                            |
 | Signature                        | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                     |
@@ -2003,7 +2003,7 @@ The certificates of the subordinate CAs have the following profile.
 ###### 7.1.2.2.4.1 Legacy hierarchy
 
 | **Field**                        | **Value**                                                                                                             |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:--------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                |
 | SerialNumber                     | &lt; includes at least 8 pseudo-random bytes&gt;                                                                      |
 | Signature                        | sha256WithRSAEncryption (1.2.840.113549.1.1.11)                                                                       |
@@ -2026,7 +2026,7 @@ The certificates of the subordinate CAs have the following profile.
 ###### 7.1.2.2.4.2 New hierarchies
 
 | **Field**                        | **Value**                                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:--------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                                                  |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                         |
 | Signature                        | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                  |
@@ -2057,7 +2057,7 @@ Actalis cross-certificates have the profiles described below.
 **In the case of RSA keys**
 
 | **Field**                        | **Value**                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                  |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                         |
 | Signature                        | &lt; According to the key type of the old Root CA and in accordance with paragraphs 6.1.5 and 7.1.3&gt; |
@@ -2080,7 +2080,7 @@ Actalis cross-certificates have the profiles described below.
 **In the case of ECC keys**
 
 | **Field**                        | **Value**                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+|:-------------------------------- |:------------------------------------------------------------------------------------------------------- |
 | Version                          | V3 (2)                                                                                                  |
 | SerialNumber                     | &lt;includes at least 8 pseudo-random bytes&gt;                                                         |
 | Signature                        | &lt; According to the key type of the old Root CA and in accordance with paragraphs 6.1.5 and 7.1.3&gt; |
@@ -2107,7 +2107,7 @@ Actalis cross-certificates have the profiles described below.
 The TLS Server DV certificate is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                              |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+|:----------------------------------------- |:------------------------------------------------------------------------------------------------------ |
 | Version                                   | V3 (2)                                                                                                 |
 | SerialNumber                              | &lt;includes at least 8 random bytes&gt;                                                               |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                 |
@@ -2135,7 +2135,7 @@ Note: for a certificate requested for an FQDN in the form www.&lt;domain&gt;, th
 The Wildcard TLS Server DV certificate is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                              |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+|:----------------------------------------- |:------------------------------------------------------------------------------------------------------ |
 | Version                                   | V3 (2)                                                                                                 |
 | SerialNumber                              | &lt;includes at least 8 pseudo-random bytes&gt;                                                        |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                 |
@@ -2161,7 +2161,7 @@ The Wildcard TLS Server DV certificate is issued with the following profile:
 The TLS Server OV certificate is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                                                                                                                                                                                                                                  |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:----------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                                   | V3 (2)                                                                                                                                                                                                                                                                                                     |
 | SerialNumber                              | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                                                                                                                                                                                            |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                                                                                                                                                                                     |
@@ -2189,7 +2189,7 @@ Note: for a certificate requested for an FQDN in the form www.&lt;domain&gt;, th
 The Wildcard TLS Server OV certificate is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                                                                                                                                                                                                                                  |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:----------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                                   | V3 (2)                                                                                                                                                                                                                                                                                                     |
 | SerialNumber                              | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                                                                                                                                                                                            |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                                                                                                                                                                                     |
@@ -2215,7 +2215,7 @@ The Wildcard TLS Server OV certificate is issued with the following profile:
 The TLS Server EV certificate is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:----------------------------------------- |:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                                   | V3 (2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | SerialNumber                              | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -2243,7 +2243,7 @@ Note: for a certificate requested for an FQDN in the form www.&lt;domain&gt;, th
 The qualified TLS Server certificate ("Qualified Website Authentication Certificate"), variant of the TLS Server EV certificate, is issued with the following profile:
 
 | **Field**                                 | **Value**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:----------------------------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version                                   | V3 (2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | SerialNumber                              | &lt;includes at least 8 pseudo-random bytes&gt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Signature                                 | &lt; In accordance with paragraphs 6.1.5 and 7.1.3&gt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -2279,7 +2279,7 @@ The CA may include in the certificate further information (e.g. additional exten
 Certificates are normally signed using one of the following algorithms, depending on the type of CA key:
 
 | **Algorithm name**      | **Object Identifier** |
-| ----------------------- | --------------------- |
+|:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
 | ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
@@ -2288,7 +2288,7 @@ Certificates are normally signed using one of the following algorithms, dependin
 CRLs and OSCP responses are signed using one of the following algorithms, depending on the type of CA key:
 
 | **Algorithm name**      | **Object Identifier** |
-| ----------------------- | --------------------- |
+|:----------------------- |:--------------------- |
 | sha256WithRSAEncryption | 1.2.840.113549.1.1.11 |
 | sha512WithRSAEncryption | 1.2.840.113549.1.1.13 |
 | ecdsa-with-SHA256       | 1.2.840.10045.4.3.2   |
@@ -2846,7 +2846,7 @@ Actalis shall not be responsible for the failure to carry out the obligations as
 The CA guarantees the following minimum service levels:
 
 | **Metric**                                                                          | **Objective**                             | **Measurement basis** |
-| ----------------------------------------------------------------------------------- | ----------------------------------------- | --------------------- |
+|:----------------------------------------------------------------------------------- |:----------------------------------------- |:--------------------- |
 | CRL and OCSP availability (24 x 7)                                                  | 99.8 %                                    | annual                |
 | CA website availability (24 x 7)                                                    | 99.8 %                                    | annual                |
 | Certificate issuing time                                                            | max 5 working days<br>in 95% of all cases | annual                |
@@ -2856,7 +2856,7 @@ The CA guarantees the following minimum service levels:
 # Appendix A – Change History
 
 | **Date**         | **Vers.** | **Paragraphs**                                                                                                                         | **changes**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | **Author** |
-| ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+|:---------------- |:--------- |:-------------------------------------------------------------------------------------------------------------------------------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:---------- |
 | 14 Dec. 2005     | 1         | -                                                                                                                                      | Initial release                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | FP         |
 | 24 June 2009     | 2         | all                                                                                                                                    | Complete review of document in accordance with RFC 3647                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | FP, AS     |
 | 19 Nov. 09       | 2.0.1     | 1.3.1                                                                                                                                  | Changed name of President                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | AS         |
